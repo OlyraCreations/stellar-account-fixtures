@@ -1,6 +1,6 @@
 # ROADMAP: Stellar account fixtures
 
-Last updated: 2026-12-22T15:26Z (tasks 2.91, 2.92, 3.20, 3.21; merged main)
+Last updated: 2026-12-22T15:39Z (tasks 2.91, 2.92, 3.20, 3.21; merged main)
 
 
 
@@ -39,8 +39,8 @@ empty gap list is gate G2.
 | 0 | Ground truth | 6 | 6 | 100% |
 | 1 | Repository wrapper | 10 | 10 | 100% |
 | 2 | Coverage | 90 | 92 | 98% |
-| 3 | Consumer contract | 21 | 22 | 95% |
-| **All phases** | **Readiness total** | **127** | **130** | **98%** |
+| 3 | Consumer contract | 22 | 23 | 96% |
+| **All phases** | **Readiness total** | **128** | **131** | **98%** |
 | Gates | G1 to G5 | 3 | 5 | 60% |
 <!-- PROGRESS:END -->
 
@@ -247,6 +247,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 - [x] **3.19** Map each shape label to the consumer rule categories it can exercise in `docs/consumers/shape-to-rule.md`, including rule-falsifying and metadata labels and the six uncovered labels. M. Deps: 3.17. Done when: the guide exists, all 24 labels are covered, the six gaps are marked, `site/consumers.html` links to it, and all verification commands pass. **Issue:** #118. (done 2026-12-21 16:49: added the guide and linked it from `site/consumers.html`.)
 
 - [x] **3.18** Document why the corpus carries no expectations or rule ids in `docs/consumers/no-expectations.md`, covering the separation between objective chain data and consumer evaluation engines. M. Deps: none. Done when: the guide exists, README.md and SCHEMA.md link to it, and all verification commands pass. **Issue:** #117. (done 2026-12-21 09:00: added the guide and linked it from README.md and SCHEMA.md.)
+- [x] **3.22** Add a runnable consumer loader example at `examples/load_every_fixture.py` that walks `fixtures/` in sorted directory order, loads `account.json` and `fixture.toml` together with standard library modules only, prints fixture details with safe optional-field access, and reports missing files or parse errors cleanly. S. Deps: none. Done when: the example runs against the corpus, `README.md` links it from "Using it from another project", and documentation and roadmap checks pass. **Issue:** #116. (done 2026-12-21 00:44: added `examples/load_every_fixture.py`, linked it from `README.md`, and regenerated the progress table.)
 - [x] **3.20** Check that every page in `site/` is reachable from the navigation. S. Deps: 0. Done when: an orphan page or a nav link to a missing file fails with its name. **Issue:** #136. (done 2026-12-20 13:28: `scripts/check_site_nav.py`, run against the committed site by `tests/test_check_site_nav.py`.)
 - [x] **3.21** Derive the fixture count in the manifest contract test. XS. Deps: 0. Done when: `tests/test_manifest.py` holds no literal count and a new fixture directory changes the expectation without an edit. **Issue:** #173. (done 2026-12-20 13:28: the count is read from `fixtures/` by the same two-file rule `build_manifest()` uses.)
 
@@ -264,6 +265,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 ## 7. Changelog
 
 | When | What | Tasks |
+| 2026-12-21 00:44 | Task 3.22 (closing #116): add the runnable loader example `examples/load_every_fixture.py`, which walks `fixtures/` in sorted order, loads `account.json` and `fixture.toml` with standard library modules only, and exits non-zero on missing or malformed files; link it from `README.md`. | 3.22 |
 | 2026-12-20 00:14 | Task 3.17 (closing #198): `scripts/sync_readme.py` names an unparseable fixture sidecar on stderr in one line and exits 2 before writing anything, instead of swallowing the error in `generate_accounts_table` and `count_networks` and crashing with a traceback in `fixture_shape_labels`; `tests/test_readme_broken_sidecar.py` pins it on a temporary copy. README metrics and test badge data were regenerated for the added cases. | 3.17 |
 | 2026-12-21 16:49 | Task 3.19 (closing #118): add `docs/consumers/shape-to-rule.md` mapping all 24 shape labels to consumer rule categories, mark the six uncovered labels, and link the guide from `site/consumers.html`. README and ROADMAP were updated. | 3.19 |
 | 2026-12-20 00:11 | Task 2.90 (closing #197): `validate.py` seed refusals now name the line, column and length of each match in `account.json` and the sidecar, and still never print the token; `tests/test_validate_seed_position.py` pins both call sites. README metrics and test badge data were regenerated for the added cases. | 2.90 |
